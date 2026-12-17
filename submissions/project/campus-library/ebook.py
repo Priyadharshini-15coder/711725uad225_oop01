@@ -1,14 +1,16 @@
-from book import Book
-class EBook(Book):
-    def __init__(self, title, author, size_mb):
-        super().__init__(title, author, copies=1)
-        self.size_mb = size_mb
+from item import Item
 
-    def borrow(self):
-        return True
+class EBook(Item):
 
-    def give_back(self):
-        pass
+    def __init__(self, title, author, size):
+        super().__init__(title, author)
+        self.size = size
 
     def describe(self):
-        return f"{self.title} by {self.author} (e-book, {self.size_mb} MB)"
+        return f"{self.title} by {self.author} (e-book, {self.size} MB)"
+
+    def borrow(self):
+        pass
+
+    def loan_days(self):
+        return 7
