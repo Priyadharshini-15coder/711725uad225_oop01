@@ -7,7 +7,18 @@ class Book(Item):
         return f"{self.title} by {self.author} ({self.copies} available)"
     def __repr__(self):
         return f"Book({self.title!r}, {self.author!r}, {self.copies})"
+
     @classmethod
     def from_line(cls, line):
         title, author, copies = line.split(";")
         return cls(title, author, int(copies))
+
+    def borrow(self):
+        if self.copies <= 0:
+            return False
+
+        self.copies -= 1
+        return True
+
+    def loan_days(self):
+        return 14
